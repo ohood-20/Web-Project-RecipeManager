@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header> 
+    <div class="header-left">
+    <img src="logorecipesWebsite.png" alt="Logo" class="logo">
+  </div>
+  <h1>Recipes Manager</h1>
+</header>
+
+<nav id= "nav-to-home"> 
+  <a href="index.html">🔙 back to home </a>
+</nav>
+
+<div class="container">
+  <h2>Create Account</h2>
+
+  <form id="signup-form">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Signup</button>
+  </form>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+document.getElementById("signup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: e.target.name.value,
+    email: e.target.email.value,
+    password: e.target.password.value
+  };
+
+  try {
+    const res = await fetch("/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const d = await res.json();
+
+    if (res.ok) {
+      // Store username and redirect instantly
+      localStorage.setItem("username", d.name);
+      window.location.href = "home.html";
+    } else {
+      document.getElementById("msg").textContent = d.message || "Signup failed";
+    }
+  } catch (err) {
+    document.getElementById("msg").textContent = "Network error!";
+    console.error(err);
+  }
+});
+</script>
+
+</body>
+</html>

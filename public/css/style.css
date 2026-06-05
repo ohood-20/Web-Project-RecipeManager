@@ -1,0 +1,230 @@
+/* --- GLOBAL STYLES --- */
+:root {
+  --primary: #f96221;
+  --primary-dark: #e45821;
+  --background: #fdfdfd;
+  --text-dark: #222;
+  --text-light: #555;
+  --card-bg: #ffffff;
+  --shadow: 0 8px 25px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #f7e9e9 0%, #fedccd 100%);
+  color: var(--text-dark);
+}
+
+/* --- NAVBAR --- */
+header {
+  background-color: rgb(246, 237, 226);
+  box-shadow: var(--shadow);
+  padding: 20px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 0 0 20px 20px;
+  
+  /* NEW: Use Flexbox to center content */
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* Centers Title and Nav */
+  justify-content: center;
+  position: relative;      /* Needed to stick the logo to the left */
+}
+
+/* Make the logo stick to the left absoluteley */
+.header-left {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%); /* Centers logo vertically */
+}
+
+.logo {
+  width: 50px;
+  height: auto;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: 0.5px;
+  font-family: cursive;
+  margin: 0;             /* Removed the "38%" margin */
+  text-align: center;
+}
+
+nav {
+  margin-top: 10px;      /* Spacing between Title and Links */
+  width: 100%;
+  text-align: center;    /* This centers the links! */
+}
+
+nav a {
+  display: inline-block;
+  margin: 0 15px;        /* Spacing between buttons */
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 16px;
+  font-weight: bold;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Remove old specific classes if they exist */
+.nav-home, #nav-to-home {
+  margin: 0;
+  text-align: center;
+}
+
+/* --- HERO SECTION (HOME) --- */
+.hero {
+  height: 330px;
+  background-image: url("EditebgCook2.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  margin: 20px auto;
+  width: 90%;
+  box-shadow: var(--shadow);
+  animation: fadeIn 1.2s ease;
+}
+
+.quote {
+  margin-top: 40px;
+  font-style: italic;
+  color: #013951;
+  font-size: 18px;
+  font-weight: bolder;
+  font-family: "Georgia", "Palatino Linotype", "Palatino", "Times New Roman", serif;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: rgb(246, 237, 226);
+  padding: 35px 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: slideIn 0.7s ease;
+}
+
+.container h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--primary-dark);
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: black;
+  font-weight: bold;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+/* --- FORMS --- */
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0 20px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: var(--transition);
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(255,125,71,0.3);
+}
+
+/* --- BUTTONS --- */
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* --- RECIPE LIST ITEMS --- */
+ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+li {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-left: 6px solid var(--primary);
+}
+
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 25px;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(35px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- LOGO --- */
+.logo {
+  width: 50px;
+  height: auto;
+}
+
+.header-left {
+  float: left;
+  margin-right: 15px;
+}

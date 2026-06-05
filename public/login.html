@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-left">
+    <img src="logorecipesWebsite.png" alt="Logo" class="logo">
+  </div>
+  <h1>Recipes Manager</h1>
+</header>
+<nav id= "nav-to-home"> 
+    <a href="index.html"> 🔙 back to home </a>
+</nav>
+
+<div class="container">
+  <h2>Login</h2>
+
+  <form id="login-form">
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+document.getElementById("login-form").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const data = {
+    email: e.target.email.value,
+    password: e.target.password.value
+  };
+
+  fetch("/api/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+    .then(res => res.json())
+    .then(d => {
+      localStorage.setItem("username", d.name);
+      window.location.href = "home.html";
+    });
+});
+</script>
+
+</body>
+</html>

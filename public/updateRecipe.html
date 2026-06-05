@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Recipe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="logorecipesWebsite.png" alt="Logo" class="logo">
+  </div>
+  <h1>Recipes Manager</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="viewRecipes.html">View Recipes</a>
+    <a href="addRecipe.html">Add Recipe</a>
+    <a href="#" id="logout-btn" style="color:red;">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Update Recipe</h2>
+
+  <form id="update-form">
+    <label>Recipe ID:</label>
+    <input type="text" name="id" required>
+
+    <label>New Title:</label>
+    <input type="text" name="title">
+
+    <label>New Ingredients:</label>
+    <textarea name="ingredients" rows="4"></textarea>
+
+    <label>New Steps:</label>
+    <textarea name="steps" rows="4"></textarea>
+
+    <button type="submit">Update</button>
+  </form>
+
+  <p id="message"></p>
+</div>
+
+<footer>
+  © 2025 Recipe App
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
