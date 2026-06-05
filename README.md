@@ -1,1 +1,1 @@
-# Web-Project-RecipeManager
+# Web Project: Recipe Manager Application
