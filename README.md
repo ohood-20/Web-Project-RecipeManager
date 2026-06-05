@@ -48,28 +48,28 @@ The goal of this project is to provide a simple yet powerful platform where user
 git clone https://github.com/ohood-20/Recipe-Manager-App.git
 cd Recipe-Manager-App
 
-### Step 2: Install dependencies
+Step 2: Install dependencies
 npm install
-### Step 3: Start MongoDB
-Make sure MongoDB is running on your machine:
 
-# On Windows (if installed as service)
+Step 3: Start MongoDB
+Make sure MongoDB is running on your machine:
+# On Windows
 net start MongoDB
 
-# On macOS with Homebrew
+# On macOS
 brew services start mongodb-community
 
 # On Linux
 sudo systemctl start mongod
 
-### Step 4: Run the application
+Step 4: Run the application
 node server.js
 
-### Step 5: Open your browser
+Step 5: Open your browser
 Navigate to: http://localhost:3000
-
 
 📚 Course Information
 This project was developed as part of a Web Development course assignment.
 
-⭐ If you found this project helpful, please give it a star on GitHub!
+⭐ Star this project
+If you found this project helpful, please give it a star on GitHub!
